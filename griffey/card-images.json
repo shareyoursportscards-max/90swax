@@ -780,10 +780,10 @@
   "alt": "1997 SPx Grand Finale #SPX45 /50 Ken Griffey Jr. die-cut in PSA slab"
  },
  "1998|1998 Finest|Non-Protected Refractor": {
-  "file": "1998-finest-non-protected-refractor-griffey-psa9.jpg",
-  "w": 326,
-  "h": 555,
-  "alt": "1998 Finest Non-Protected Refractor #100 Ken Griffey Jr. in PSA 9 slab"
+  "file": "1998-finest-non-protected-refractor-griffey-psa10.jpg",
+  "w": 372,
+  "h": 657,
+  "alt": "1998 Finest Non-Protected Refractor Ken Griffey Jr. in PSA 10 slab"
  },
  "1997|1997 Ultra|Thunderclap #8": {
   "file": "1997-ultra-thunderclap-8-griffey-psa9.jpg",
@@ -2386,5 +2386,23 @@
   "w": 391,
   "h": 667,
   "alt": "1995 Ultra Hitting Machines Gold Medallion #6 Ken Griffey Jr. in PSA 10 slab"
+ },
+ "1998|1998 Fleer Tradition|Zone #7": {
+  "file": "1998-fleer-tradition-zone-7-griffey-psa9.jpg",
+  "w": 380,
+  "h": 662,
+  "alt": "1998 Fleer Tradition Zone #7 Ken Griffey Jr. in PSA 9 slab"
+ },
+ "1993|1993 Ultra|#619": {
+  "file": "1993-ultra-619-griffey-psa10.jpg",
+  "w": 387,
+  "h": 671,
+  "alt": "1993 Ultra #619 Ken Griffey Jr. in PSA 10 slab"
+ },
+ "1997|1997 Fleer|Bleacher Blasters #4": {
+  "file": "1997-fleer-bleacher-blasters-4-griffey-psa10.jpg",
+  "w": 372,
+  "h": 652,
+  "alt": "1997 Fleer Bleacher Blasters #4 Ken Griffey Jr. in PSA 10 slab"
  }
 }
