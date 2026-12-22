@@ -11,7 +11,7 @@
 <meta name="description" content="Interactive price history charts for 916 Ken Griffey Jr. cards from 1990-1999. Pick a year, set and card to see every tracked eBay sold price for raw, PSA 8, PSA 9 and PSA 10 over time.">
 <link rel="canonical" href="https://90swax.com/griffey/charts/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Griffey Card Prices">
+<meta property="og:site_name" content="90sWax">
 <meta property="og:title" content="Ken Griffey Jr. Card Price Charts | Sales History by Card">
 <meta property="og:description" content="Interactive price history charts for 916 Ken Griffey Jr. cards from 1990-1999. Pick a year, set and card to see every tracked eBay sold price for raw, PSA 8, PSA 9 and PSA 10 over time.">
 <meta property="og:url" content="https://90swax.com/griffey/charts/">
@@ -243,7 +243,7 @@ function pick(y,s,c,push){var Y=findYear(y),S=findSet(Y,s),C=findCard(S,c);cur={
   opt(setSel,Y.sets.map(function(x){return{v:x.s,t:x.n};}),S.s);
   opt(cardSel,S.cards.map(function(x){return{v:x.s,t:x.n+'  ('+points(x)+')'};}),C.s);
   var h='#'+Y.y+'/'+S.s+'/'+C.s;if(location.hash!==h){if(push)history.pushState(null,'',h);else history.replaceState(null,'',h);}
-  document.title=Y.y+' '+S.n+' '+C.n+' Price Chart | Griffey Card Prices';
+  document.title=Y.y+' '+S.n+' '+C.n+' Price Chart | 90sWax';
   render();}
 function logTicks(lo,hi){var out=[],p=Math.pow(10,Math.floor(Math.log10(lo)));while(p<=hi){[1,2,5].forEach(function(m){var v=m*p;if(v>=lo&&v<=hi)out.push(v);});p*=10;}if(out.length>8)out=out.filter(function(v,i){return i%2===0;});return out;}
 function niceTicks(lo,hi,n){var span=hi-lo||1,raw=span/n,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<1.5?1:m<3?2:m<7?5:10)*p,a=Math.floor(lo/step)*step,out=[];for(var v=a;v<=hi+step*0.5;v+=step)out.push(v);return out;}
