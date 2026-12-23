@@ -198,10 +198,10 @@ a.chc:hover{background:var(--gold);color:#0b0f12;border-color:var(--gold)}.yn-wa
 .ch-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .ch-stat .g{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .ch-stat .row{display:flex;align-items:center;gap:min(12px,3cqi);flex-wrap:nowrap;white-space:nowrap;margin:2px 0 1px}
-.ch-stat .p{font-family:Anton,sans-serif;font-size:min(46px,14cqi);line-height:1.05;letter-spacing:.02em;color:#0d8c76;background:linear-gradient(180deg,#8ffcea 0%,#2fe6c7 45%,#12a88e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.4px #000;paint-order:stroke fill;filter:drop-shadow(0 3px 3px rgba(11,18,32,.25))}
-.ch-chg{font-family:Anton,sans-serif;font-size:min(30px,9cqi);line-height:1;padding:6px 11px 5px;border-radius:10px;letter-spacing:.01em;white-space:nowrap}
+.ch-stat .p{font-family:Anton,sans-serif;font-size:min(68px,14cqi);line-height:1.05;letter-spacing:.02em;color:#0d8c76;background:linear-gradient(180deg,#8ffcea 0%,#2fe6c7 45%,#12a88e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.4px #000;paint-order:stroke fill;filter:drop-shadow(0 3px 3px rgba(11,18,32,.25))}
+.ch-chg{font-family:Anton,sans-serif;font-size:min(42px,9cqi);line-height:1;padding:6px 11px 5px;border-radius:10px;letter-spacing:.01em;white-space:nowrap}
 .ch-chg .ar{font-style:normal;display:inline-block;animation:chPulse 1.3s ease-in-out infinite}.ch-chg.up .ar{--dy:-3px}.ch-chg.dn .ar{--dy:3px}@keyframes chPulse{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(var(--dy)) scale(1.18);opacity:.55}}@media(prefers-reduced-motion:reduce){.ch-chg .ar{animation:none}}.ch-chg.up{background:#dcfce7;color:#15803d}.ch-chg.dn{background:#fee2e2;color:#c81e1e}.ch-chg.fl{background:#eef0f3;color:var(--mut)}
-.ch-stat .d{font-size:12.5px;color:var(--mut)}
+.ch-stat .d{font-size:clamp(12.5px,2.4cqi,15px);color:var(--mut)}
 .ch-ctl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:2px 0 6px}
 .ch-tog,.ch-rng{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ch-chk{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #c9d0d8;background:#fff;border-radius:10px;padding:7px 12px;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.06em;color:var(--ink);cursor:pointer;user-select:none}
