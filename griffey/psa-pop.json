@@ -1,0 +1,17 @@
+{
+  "_note": "PSA 10 pop (gems) and total graded, from the user's gem-rate export. One block per year; asof = date the year was refreshed. Shown on /charts/.",
+  "1989": {
+    "asof": "2026-12-23",
+    "cards": {
+      "1989 Upper Deck|Star Rookie #1": [4384, 141606],
+      "1989 Bowman|Base #220": [2756, 34790],
+      "1989 Bowman|Tiffany #220": [159, 2017],
+      "1989 Donruss|Base #33": [2271, 55546],
+      "1989 Donruss Baseball's Best|Base #192": [566, 4936],
+      "1989 Donruss The Rookies|Base #3": [1914, 16512],
+      "1989 Fleer|Base #548": [6054, 72739],
+      "1989 Fleer|Glossy #548": [121, 2354],
+      "1989 Topps Traded|Tiffany #41T": [347, 2659]
+    }
+  }
+}
