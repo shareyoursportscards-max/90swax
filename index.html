@@ -252,7 +252,7 @@ footer a{color:var(--text)}
 .card.vid{padding:14px}
 .card.vid .ytthumb{margin-top:0}
 .card.vid .go{margin-top:11px;font-size:14px;line-height:1.35;display:block}
-</style>
+.chart-sec{padding-block:20px 4px}.chart-frame{position:relative;border-radius:18px;transition:transform .2s,box-shadow .2s}.chart-frame:hover{transform:translateY(-3px)}.chart-frame:hover #hubChart{box-shadow:0 16px 44px rgba(17,24,39,.2)}.chart-hit{position:absolute;inset:0;border-radius:18px;z-index:1}#hubChart{display:block;width:100%;height:622px;border:0;border-radius:18px;box-shadow:0 10px 34px rgba(17,24,39,.12);background:#f6f7f9}@media(max-width:900px){#hubChart{height:1000px}}</style>
 </head>
 <body>
 
@@ -300,6 +300,11 @@ footer a{color:var(--text)}
   <a class="pill" href="/griffey/">+192 more</a>
 </div></div>
 
+<section class="chart-sec"><div class="wrap">
+  <div class="sec-h"><h2>Griffey price charts</h2><p>Every tracked eBay sold price, drawn over time. Click the chart to flip through every card. <a class="more" href="/griffey/charts/">Open the full charts &rarr;</a></p></div>
+  <div class="chart-frame"><iframe id="hubChart" src="/griffey/charts/?embed=1#1995/pinnacle/base-128-bubble-gum" title="1995 Pinnacle Bubble Gum Ken Griffey Jr. price chart" loading="lazy" tabindex="-1"></iframe><a class="chart-hit" href="/griffey/charts/#1995/pinnacle/base-128-bubble-gum" aria-label="Open the 1995 Pinnacle Bubble Gum price chart"></a></div>
+</div></section>
+<script>window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||!e.data.chH)return;var f=document.getElementById("hubChart");if(f)f.style.height=e.data.chH+"px";});</script>
 <main class="wrap">
 
   <section id="guides">

@@ -222,11 +222,13 @@ a.chc:hover{background:var(--gold);color:#0b0f12;border-color:var(--gold)}.yn-wa
 .ch-note{font-size:12px;color:var(--mut);margin:6px 2px 0;line-height:1.5}
 .ch-empty{padding:60px 20px;text-align:center;color:#5b6472}
 .ch-after{margin-top:16px}
+html.emb,html.emb body{background:transparent!important;margin:0;padding:0;min-height:0}.emb .wrap{max-width:none!important;padding:0!important;margin:0}.emb .toprow,.emb .ch-bar,.emb .ch-after,.emb .bottomnav,.emb .foot,.emb .ch-ctl,.emb .ch-nav button{display:none!important}.emb .ch-svgwrap{margin-top:8px}.emb .ch-card{height:620px;min-height:0;max-height:none;box-shadow:none;border:1px solid #e3e7ec}.ch-full{display:inline-flex;align-items:center;height:46px;padding:0 16px;border-radius:999px;background:#0b1220;color:#fff!important;font:700 13px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap}.ch-full:hover{background:#0d8c76}
 .ch-quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .ch-quick span{font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);align-self:center;margin-right:4px}
 .ch-quick button{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 12px;font:500 12.5px 'Inter Tight',sans-serif;cursor:pointer}
 .ch-quick button:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:900px){
+.emb .ch-card{height:auto}.ch-full{height:38px;padding:0 12px;font-size:12px}
 .ch-card{height:auto;min-height:0;max-height:none;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;padding:14px 14px 10px}
 .ch-card .ch-photo.cardfig{grid-row:1;align-items:flex-start}
 .ch-card .ch-photo.cardfig img{max-width:112px;max-height:200px}
@@ -242,6 +244,7 @@ a.chc:hover{background:var(--gold);color:#0b0f12;border-color:var(--gold)}.yn-wa
 (function(){
 var COL={psa10:'#e03131',psa9:'#1c6fd1',psa8:'#d97a00',raw:'#2b8a3e'},LBL={psa10:'PSA 10',psa9:'PSA 9',psa8:'PSA 8',raw:'Raw'},ORDER=['psa10','psa9','psa8','raw'];
 var D=null,FLAT=[],yearSel=document.getElementById('chY'),setSel=document.getElementById('chS'),cardSel=document.getElementById('chC'),root=document.getElementById('chRoot'),quick=document.getElementById('chQuick');
+var EMB=/[?&]embed/.test(location.search);if(EMB)document.documentElement.classList.add('emb');
 var on={psa10:true,psa9:true,psa8:false,raw:false},range='all',scale='auto',cur=null;
 function money(v){return '$'+Math.round(v).toLocaleString('en-US');}
 function fmtD(s){var d=new Date(s+'T12:00:00');return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
@@ -252,7 +255,8 @@ function findYear(y){for(var i=0;i<D.years.length;i++)if(String(D.years[i].y)===
 function findSet(Y,s){for(var i=0;i<Y.sets.length;i++)if(Y.sets[i].s===s)return Y.sets[i];return Y.sets[0];}
 function findCard(S,c){for(var i=0;i<S.cards.length;i++)if(S.cards[i].s===c)return S.cards[i];return S.cards[0];}
 function points(card){var n=0;for(var g in card.h)n+=card.h[g].length;return n;}
-function pick(y,s,c,push){var Y=findYear(y),S=findSet(Y,s),C=findCard(S,c);cur={Y:Y,S:S,C:C};
+function postH(){if(EMB&&window.parent!==window)try{parent.postMessage({chH:document.documentElement.scrollHeight},'*');}catch(e){}}
+function pick(y,s,c,push){if(EMB)push=false;var Y=findYear(y),S=findSet(Y,s),C=findCard(S,c);cur={Y:Y,S:S,C:C};
   opt(yearSel,D.years.map(function(x){return{v:String(x.y),t:String(x.y)};}),String(Y.y));
   opt(setSel,Y.sets.map(function(x){return{v:x.s,t:x.n};}),S.s);
   opt(cardSel,S.cards.map(function(x){return{v:x.s,t:x.n+'  ('+points(x)+')'};}),C.s);
@@ -269,7 +273,7 @@ function render(){var C=cur.C,Y=cur.Y,S=cur.S;
   var cutoff=range==='all'?-Infinity:lastT-(range==='3m'?92:31)*864e5;
   var series=vis.map(function(g){var a=C.h[g],pts=a.map(function(p){return{t:Date.parse(p[0]),d:p[0],v:p[1],g:g};}).filter(function(p){return p.t>=cutoff;});
     if(!pts.length){var l=a[a.length-1];pts=[{t:Date.parse(l[0]),d:l[0],v:l[1],g:g}];}return{g:g,pts:pts};});
-  var nav='<div class="ch-nav"><button id="chPrev" title="Previous card (left arrow)" aria-label="Previous card">&#8249;</button><button id="chNext" title="Next card (right arrow)" aria-label="Next card">&#8250;</button></div>';
+  var nav='<div class="ch-nav">'+(EMB?'<a class="ch-full" target="_top" href="'+location.pathname+'#'+Y.y+'/'+S.s+'/'+C.s+'">Open the chart &#8599;</a>':'')+'<button id="chPrev" title="Previous card (left arrow)" aria-label="Previous card">&#8249;</button><button id="chNext" title="Next card (right arrow)" aria-label="Next card">&#8250;</button></div>';
   var head='<div class="ch-head"><div><div class="ch-kick">'+Y.y+' '+esc(S.n)+'</div><h2 class="ch-name">'+esc(C.n)+'<small>Ken Griffey Jr.</small></h2></div>'+nav+'</div>';
   var photo=C.img?'<figure class="ch-photo cardfig"><img src="/griffey/img/cards/'+C.img+'" alt="'+esc(Y.y+' '+S.n+' '+C.n+' Ken Griffey Jr.')+'"></figure>':'';
   var stats='<div class="ch-stats">'+series.map(function(s){var p=s.pts,first=p[0].v,last=p[p.length-1].v,pill,d;
@@ -282,7 +286,7 @@ function render(){var C=cur.C,Y=cur.Y,S=cur.S;
     '<div class="ch-rng"><button data-sc="lin" class="'+(useLog?'':'on')+'" title="Linear scale">$</button><button data-sc="log" class="'+(useLog?'on':'')+'" title="Log scale - shows every grade clearly">LOG</button><span class="ch-sep"></span><button data-r="1m" class="'+(range==='1m'?'on':'')+'">1M</button><button data-r="3m" class="'+(range==='3m'?'on':'')+'">3M</button><button data-r="all" class="'+(range==='all'?'on':'')+'">ALL</button><button class="ch-copy" id="chCopy">&#128279; Copy link</button></div></div>';
   root.className='ch-card'+(C.img?'':' noimg');
   root.innerHTML=photo+head+'<div class="ch-body">'+stats+ctl+'<div class="ch-svgwrap" id="chWrap"></div><p class="ch-note">eBay sold prices, collected since July 2026. One point per sale day.</p></div>';
-  draw(series,allPts,useLog);
+  draw(series,allPts,useLog);postH();setTimeout(postH,400);
   root.querySelectorAll('.ch-chk input').forEach(function(b){b.onchange=function(){var g=b.getAttribute('data-g');on[g]=b.checked;if(!avail.some(function(k){return on[k];}))on[g]=true;render();};});
   root.querySelectorAll('.ch-rng button[data-r]').forEach(function(b){b.onclick=function(){range=b.getAttribute('data-r');render();};});
   root.querySelectorAll('.ch-rng button[data-sc]').forEach(function(b){b.onclick=function(){scale=b.getAttribute('data-sc');render();};});
@@ -322,13 +326,14 @@ function draw(series,allPts,useLog){lastDraw=[series,allPts,useLog];var wrap=doc
   sv.addEventListener('mouseleave',hide);
 }
 function fromHash(push){var m=(location.hash||'').replace(/^#/,'').split('/');if(m.length===3&&m[0])return pick(m[0],m[1],m[2],push);
+  if(EMB){var pool=FLAT.filter(function(f){return f.C.img&&points(f.C)>=15&&f.C.h.psa10&&f.C.h.psa9;});if(pool.length){var r=pool[Math.floor(Math.random()*pool.length)];return pick(r.Y.y,r.S.s,r.C.s,false);}}
   var best=null,bn=-1;D.years.forEach(function(Y){Y.sets.forEach(function(S){S.cards.forEach(function(C){var n=points(C);if(n>bn){bn=n;best={y:Y.y,s:S.s,c:C.s};}});});});pick(best.y,best.s,best.c,false);}
 yearSel.onchange=function(){var Y=findYear(yearSel.value);pick(Y.y,Y.sets[0].s,Y.sets[0].cards[0].s,true);};
 setSel.onchange=function(){var Y=findYear(yearSel.value),S=findSet(Y,setSel.value);pick(Y.y,S.s,S.cards[0].s,true);};
 cardSel.onchange=function(){pick(yearSel.value,setSel.value,cardSel.value,true);};
 document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='SELECT'||t==='INPUT'||t==='TEXTAREA'||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 window.addEventListener('hashchange',function(){fromHash(false);});
-var rsT,lastW=window.innerWidth,lastH=window.innerHeight;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){if(lastDraw&&(window.innerWidth!==lastW||Math.abs(window.innerHeight-lastH)>80)){lastW=window.innerWidth;lastH=window.innerHeight;draw.apply(null,lastDraw);}},150);});
+var rsT,lastW=window.innerWidth,lastH=window.innerHeight;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){if(lastDraw&&(window.innerWidth!==lastW||Math.abs(window.innerHeight-lastH)>80)){lastW=window.innerWidth;lastH=window.innerHeight;draw.apply(null,lastDraw);}postH();},150);});
 fetch('/griffey/charts/data.json').then(function(r){return r.json();}).then(function(j){D=j;
   var all=[];D.years.forEach(function(Y){Y.sets.forEach(function(S){S.cards.forEach(function(C){FLAT.push({Y:Y,S:S,C:C});all.push({n:points(C),Y:Y,S:S,C:C});});});});
   all.sort(function(a,b){return b.n-a.n;});quick.innerHTML='<span>Most tracked</span>'+all.slice(0,8).map(function(a){return '<button data-y="'+a.Y.y+'" data-s="'+a.S.s+'" data-c="'+a.C.s+'">'+a.Y.y+' '+esc(a.S.n)+' '+esc(a.C.n)+'</button>';}).join('');
