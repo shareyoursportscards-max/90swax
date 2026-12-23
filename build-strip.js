@@ -34,7 +34,7 @@ rows.sort((a, b) => b.val - a.val);
 const top = rows.slice(0, N);
 
 const card = p =>
-  `<a class="tk" href="${SITE}/${p.year}/${slug(p.set.replace(/^\d{4}\s+/, ''))}/">` +
+  `<a class="tk" href="${SITE}/">` +
   `<div class="tk-img"><img src="${SITE}/img/cards/${p.file}" alt="${esc(p.alt)}" loading="lazy"></div>` +
   `<div class="tk-body"><div class="tk-name">${esc(p.set)} ${esc(p.name)}</div>` +
   `<div class="tk-row"><span class="tk-grade">${p.grade}</span><span class="tk-price">${money(p.val)}</span></div></div></a>`;
