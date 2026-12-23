@@ -200,7 +200,7 @@ a.chc:hover{background:var(--gold);color:#0b0f12;border-color:var(--gold)}.yn-wa
 .ch-stat .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 1px}
 .ch-stat .p{font-family:Anton,sans-serif;font-size:clamp(32px,3vw,46px);line-height:1.05;letter-spacing:.02em;color:#0d8c76;background:linear-gradient(180deg,#8ffcea 0%,#2fe6c7 45%,#12a88e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.4px #000;paint-order:stroke fill;filter:drop-shadow(0 3px 3px rgba(11,18,32,.25))}
 .ch-chg{font-family:Anton,sans-serif;font-size:clamp(22px,2vw,30px);line-height:1;padding:6px 11px 5px;border-radius:10px;letter-spacing:.01em;white-space:nowrap}
-.ch-chg.up{background:#dcfce7;color:#15803d}.ch-chg.dn{background:#fee2e2;color:#c81e1e}.ch-chg.fl{background:#eef0f3;color:var(--mut)}
+.ch-chg .ar{font-style:normal;display:inline-block;animation:chPulse 1.3s ease-in-out infinite}.ch-chg.up .ar{--dy:-3px}.ch-chg.dn .ar{--dy:3px}@keyframes chPulse{0%,100%{transform:translateY(0) scale(1);opacity:1}50%{transform:translateY(var(--dy)) scale(1.18);opacity:.55}}@media(prefers-reduced-motion:reduce){.ch-chg .ar{animation:none}}.ch-chg.up{background:#dcfce7;color:#15803d}.ch-chg.dn{background:#fee2e2;color:#c81e1e}.ch-chg.fl{background:#eef0f3;color:var(--mut)}
 .ch-stat .d{font-size:12.5px;color:var(--mut)}
 .ch-ctl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:2px 0 6px}
 .ch-tog,.ch-rng{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -273,7 +273,7 @@ function render(){var C=cur.C,Y=cur.Y,S=cur.S;
   var head='<div class="ch-head"><div><div class="ch-kick">'+Y.y+' '+esc(S.n)+'</div><h2 class="ch-name">'+esc(C.n)+'<small>Ken Griffey Jr.</small></h2></div>'+nav+'</div>';
   var photo=C.img?'<figure class="ch-photo cardfig"><img src="/griffey/img/cards/'+C.img+'" alt="'+esc(Y.y+' '+S.n+' '+C.n+' Ken Griffey Jr.')+'"></figure>':'';
   var stats='<div class="ch-stats">'+series.map(function(s){var p=s.pts,first=p[0].v,last=p[p.length-1].v,pill,d;
-    if(p.length>1){var ch=Math.round((last-first)/first*100),cls=ch>0?'up':ch<0?'dn':'fl',ar=ch>0?'&#9650; ':ch<0?'&#9660; ':'';pill='<span class="ch-chg '+cls+'">'+ar+Math.abs(ch)+'%</span>';d='since '+fmtDY(p[0].d)+' &middot; '+p.length+' data points';}
+    if(p.length>1){var ch=Math.round((last-first)/first*100),cls=ch>0?'up':ch<0?'dn':'fl',ar=ch>0?'<i class="ar">&#9650;</i> ':ch<0?'<i class="ar">&#9660;</i> ':'';pill='<span class="ch-chg '+cls+'">'+ar+Math.abs(ch)+'%</span>';d='since '+fmtDY(p[0].d)+' &middot; '+p.length+' data points';}
     else{pill='';d='last sale '+fmtDY(p[0].d);}
     return '<div class="ch-stat" style="--c:'+COL[s.g]+'"><div class="g">'+LBL[s.g]+'</div><div class="row"><span class="p">'+money(last)+'</span>'+pill+'</div><div class="d">'+d+'</div></div>';}).join('')+'</div>';
   var allPts=[];series.forEach(function(s){s.pts.forEach(function(p){allPts.push(p);});});
