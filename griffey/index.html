@@ -4025,6 +4025,7 @@ document.getElementById('setList').addEventListener('click', function(e){
 });
 
 document.getElementById('navColl').addEventListener('click', function(e){ e.preventDefault(); toggleMyCollView(); });
+if (location.hash === '#collection') { history.replaceState(null, '', location.pathname + location.search); setTimeout(function(){ if (!myCollOpen) toggleMyCollView(); }, 0); }
 document.getElementById('collBottom').addEventListener('touchstart', function(e){
   collTouchY = e.touches[0].clientY;
   collWasScroll = false;
